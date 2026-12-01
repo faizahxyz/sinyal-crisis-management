@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-canvas: #F6F5EF;
+  --bg-surface: #FFFFFF;
+  --bg-secondary: #E1E9DF;
+  --text-primary: #202824;
+  --text-secondary: #536059;
+  --brand-primary: #193F38;
+  --brand-accent: #D8E99B;
+  --risk-high: #C66B50;
+  --border-hairline: #DCE2D9;
+}
+
+.dark {
+  --bg-canvas: #101D19;
+  --bg-surface: #192C25;
+  --bg-secondary: #22382F;
+  --text-primary: #F6F5EF;
+  --text-secondary: #A9B9AF;
+  --brand-primary: #D8E99B;
+  --brand-accent: #A8C47E;
+  --risk-high: #D98268;
+  --border-hairline: #34483E;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Radar sweep subtle rotation */
+@keyframes radar-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.radar-sweep {
+  transform-origin: 200px 200px;
+  animation: radar-spin 9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radar-sweep {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Print styling for Laporan */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-surface {
+    background: #ffffff !important;
+    border-color: #d1d5db !important;
+    color: #111827 !important;
+    box-shadow: none !important;
+  }
+}

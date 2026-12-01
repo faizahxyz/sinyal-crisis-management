@@ -1,0 +1,6 @@
+{
+  "name": "Sinyal. — Crisis Monitoring & Management System",
+  "description": "Platform pemantauan keluhan dan pengelolaan potensi krisis komunikasi perusahaan telekomunikasi di media sosial X.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
